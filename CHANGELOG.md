@@ -5,6 +5,12 @@ All notable changes to srtp-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.1
+
+### Changed
+
+- The README program calls `srtpctx.init` without a binding.  The `push` calls that fill the key, the salt and the packet keep `let _ =` and carry a comment that says the bytes fit their buffers.  No signature of the package changed.
+
 ## 0.1.0
 
 The first release.

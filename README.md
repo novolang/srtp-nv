@@ -70,6 +70,7 @@ use srtpctx
 use srtp
 
 fn main() [io]
+    // The 16 bytes of the key, the 14 of the salt and the 15 of the packet fit their buffers.
     var key: srtpaes.SrtpBytes = Vec.new()
     var salt: srtpaes.SrtpBytes = Vec.new()
     for i in 0..16
@@ -79,8 +80,8 @@ fn main() [io]
 
     var tx = srtpctx.empty()
     var rx = srtpctx.empty()
-    let _ = srtpctx.init(var tx, srtpctx.SRTP_AES128_CM_SHA1_80, var key, var salt, 0)
-    let _ = srtpctx.init(var rx, srtpctx.SRTP_AES128_CM_SHA1_80, var key, var salt, 0)
+    srtpctx.init(var tx, srtpctx.SRTP_AES128_CM_SHA1_80, var key, var salt, 0)
+    srtpctx.init(var rx, srtpctx.SRTP_AES128_CM_SHA1_80, var key, var salt, 0)
 
     // An RTP packet: version 2, payload type 0, sequence 1, SSRC 0x11223344, payload 1 2 3.
     var p: rtpbytes.RtpBuf = Vec.new()

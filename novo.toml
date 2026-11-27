@@ -1,6 +1,6 @@
 [package]
 name        = "srtp-nv"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "SRTP and SRTCP for novo-lang, RFC 3711 with the AES-GCM profiles of RFC 7714: the master key and salt and the key derivation of AES-CM, the packet index and the roll-over counter, AES-128 and AES-256 counter mode, HMAC-SHA1 tags of 80 and 32 bits, the replay window of 64, the master key identifier, SRTCP with its index and E bit, keys taken from the exporter bytes of DTLS-SRTP (RFC 5764), and the SDES crypto attribute of RFC 4568. Over buffers the caller owns, with no allocation and no sockets."
 license     = "Apache-2.0"
 stability   = "experimental"
