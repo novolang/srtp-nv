@@ -48,8 +48,7 @@ fn sha_new() -> SrtpSha1 []
 @tier(embedded)
 @no_alloc
 fn word_at(var buf: Vec[u8; 64], i: Int) -> Int []
-    (buf[4 * i] as Int << 24) | (buf[4 * i + 1] as Int << 16) | (buf[4 * i + 2] as Int << 8)
-        | buf[4 * i + 3] as Int
+    bytes.read_u32_be(buf, 4 * i)
 
 // The sixteen words of the block being held.
 @tier(embedded)

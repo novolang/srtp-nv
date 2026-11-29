@@ -5,6 +5,13 @@ All notable changes to srtp-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2
+
+### Changed
+
+- `srtpgcm` reads a held block with `bytes.read_u64_be` and `srtpmac` reads a word of the held block with `bytes.read_u32_be`, in place of their private byte loops.  No signature and no answer changed.  The device image of `tests/embedded_probe.nv` on `nrf52-qemu` is 60 bytes smaller (44,728 to 44,668 bytes of flash).
+- The package declares `novo = ">= 0.26.3"`.
+
 ## 0.1.1
 
 ### Changed

@@ -85,10 +85,7 @@ fn gh_new() -> GcmHash []
 @tier(embedded)
 @no_alloc
 fn be64(var blk: Vec[u8; 16], at: Int) -> Int []
-    var v = 0
-    for i in 0..8
-        v = (v << 8) | blk[at + i] as Int
-    v
+    bytes.read_u64_be(blk, at)
 
 // Absorb the full block and empty it.
 @tier(embedded)
